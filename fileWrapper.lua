@@ -16,7 +16,7 @@ function fileWrapper.getFileAsTable(path)
   return inputLines
 end
 
-function fileWrapper.writeTableToFile(path, tableToWrite)
+function fileWrapper.writeTableToFile(tableToWrite, path)
     local configFile, fileOpenErr = io.open(path, "w")
   if(configFile == nil) then
     print("either the input file doesn't exist, or you don't haver permission to write to it!")
