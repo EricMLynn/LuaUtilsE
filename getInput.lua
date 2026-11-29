@@ -24,10 +24,11 @@ function getter.getInput(inputTable, varName)
   end
   if ~paramFound then
     print("param not found: " + varName)
-    os.exit(1)
+    return nil
   end
   if ~validInputFormat then
     print("param " + varName + " improperly formatted.")
+    os.exit(1)
   end
   return inputValue
 end

@@ -4,7 +4,7 @@ local fileWrapper = {}
 function fileWrapper.getFileAsTable(path)
   configFile, fileOpenErr = io.open(path, "r")
   if(configFile == nil) then
-    print("either the input file doesn't exist, or you don't haver permission to open it!")
+    print("either " .. path .. " doesn't exist, or you don't haver permission to open it!")
     print(fileOpenErr)
     os.exit(1)
   end
@@ -19,7 +19,7 @@ end
 function fileWrapper.writeTableToFile(tableToWrite, path)
     local configFile, fileOpenErr = io.open(path, "w")
   if(configFile == nil) then
-    print("either the input file doesn't exist, or you don't haver permission to write to it!")
+    print("either " .. path .. " doesn't exist, or you don't haver permission to write to it!")
     print(fileOpenErr)
     os.exit(1)
   end
