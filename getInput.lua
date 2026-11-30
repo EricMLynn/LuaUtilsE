@@ -1,12 +1,12 @@
 --my utility script for getting data from simplified yaml-like input file
 
-local getter = {}
+local getInput = {}
 
-function getter.getInput(inputTable, varName)
+function getInput.getParam(inputTable, varName)
   local paramFound = false
   local validInputFormat = true
   local inputValue = ""
-  for line in inputTable do
+  for _,line in ipairs(inputTable) do
     if string.find(line, varName, 1, true) ~= nil then
       paramFound = true
       local colonIndex = string.find(line, ":", 1, true)
@@ -22,15 +22,15 @@ function getter.getInput(inputTable, varName)
       end
     end
   end
-  if ~paramFound then
-    print("param not found: " + varName)
+  if not paramFound then
+    print("param not found: " .. varName)
     return nil
   end
-  if ~validInputFormat then
-    print("param " + varName + " improperly formatted.")
+  if not validInputFormat then
+    print("param " .. varName .. " improperly formatted.")
     os.exit(1)
   end
   return inputValue
 end
 
-return getter
+return getInput
