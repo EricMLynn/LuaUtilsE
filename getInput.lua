@@ -12,8 +12,8 @@ function getInput.getParam(inputTable, varName)
       local colonIndex = string.find(line, ":", 1, true)
       if colonIndex == nil then
         validInputFormat = false
-      elseif string.sub(line, colonIndex+1) == "" then
-        validInputFormat = false
+      --elseif string.sub(line, colonIndex+1) == "" then
+      --  paramFound = false
       elseif string.find(string.sub(line, colonIndex+1), [[\]]) ~= nil then
         print("What did i friggin tell you about those backslashes?")
 	os.exit(1)
